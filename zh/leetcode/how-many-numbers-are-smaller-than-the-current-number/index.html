@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>有多少小于当前数字的数字 - Qingyun Qian</title>
+    <meta property="og:title" content="有多少小于当前数字的数字 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="LeetCode 题目： How Many Numbers Are Smaller Than the Current Number
+[&amp;hellip;] 这是一道简单题，很适合在面试中展示多种不同复杂度的解法。
+[&amp;hellip;] 1 2 3 4 5 6 7 8 9 10 11 class Solution: def smallerNumbersThanCurrent(self, nums: &amp;hellip;">
+      <meta property="og:description" content="LeetCode 题目： How Many Numbers Are Smaller Than the Current Number
+[&amp;hellip;] 这是一道简单题，很适合在面试中展示多种不同复杂度的解法。
+[&amp;hellip;] 1 2 3 4 5 6 7 8 9 10 11 class Solution: def smallerNumbersThanCurrent(self, nums: &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+
+
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/leetcode/how-many-numbers-are-smaller-than-the-current-number/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/leetcode/how-many-numbers-are-smaller-than-the-current-number/">
+
+
+  </head>
+  <body class="leetcode">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/leetcode/how-many-numbers-are-smaller-than-the-current-number/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>有多少小于当前数字的数字</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2025-08-26
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<h2 id="题目描述">题目描述</h2>
+<p><strong>LeetCode 题目：</strong> <a href="https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/description/">How Many Numbers Are Smaller Than the Current Number</a></p>
+<h2 id="输入与输出">输入与输出</h2>
+<h3 id="输入">输入</h3>
+<ul>
+<li><code>nums</code>：List[int]，整数数组。</li>
+<li>约束：
+<ul>
+<li>2 &lt;= nums.length &lt;= 500</li>
+<li>0 &lt;= nums[i] &lt;= 100</li>
+</ul>
+</li>
+</ul>
+<h3 id="输出">输出</h3>
+<ul>
+<li>List[int]：对于输入数组中的每个元素，返回数组中比它小的数字的数量。</li>
+<li>输出数组与输入数组的长度相同。</li>
+</ul>
+<p>这是一道简单题，很适合在面试中展示多种不同复杂度的解法。</p>
+<h2 id="暴力解法">暴力解法</h2>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">class</span> <span style="color:#b06;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">smallerNumbersThanCurrent</span>(self, nums: List[<span style="color:#007020">int</span>]) <span style="color:#333">-&gt;</span> List[<span style="color:#007020">int</span>]:
+</span></span><span style="display:flex;"><span>        rst <span style="color:#333">=</span> []
+</span></span><span style="display:flex;"><span>        count <span style="color:#333">=</span> <span style="color:#00d;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> n <span style="color:#000;font-weight:bold">in</span> nums:
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">for</span> m <span style="color:#000;font-weight:bold">in</span> nums:
+</span></span><span style="display:flex;"><span>                <span style="color:#080;font-weight:bold">if</span> m <span style="color:#333">&lt;</span> n:
+</span></span><span style="display:flex;"><span>                    count <span style="color:#333">+=</span> <span style="color:#00d;font-weight:bold">1</span>
+</span></span><span style="display:flex;"><span>            rst<span style="color:#333">.</span>append(count)
+</span></span><span style="display:flex;"><span>            count <span style="color:#333">=</span> <span style="color:#00d;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> rst
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="复杂度">复杂度</h3>
+<ul>
+<li>时间复杂度：<code>O(n²)</code></li>
+<li>空间复杂度：<code>O(n)</code></li>
+</ul>
+<h2 id="优化-排序-哈希表">优化：排序 + 哈希表</h2>
+<p>可以发现，暴力解法进行了大量重复计算：对每个元素，都重新统计一遍比它小的数字有多少。</p>
+<p>为了避免重复计算，可以通过预处理，用空间换时间。关键在于：先将数组排序，每个元素的下标就能告诉我们有多少数字比它小。使用哈希表保存这种映射，就能以 O(1) 的时间查询。</p>
+<p><strong>算法步骤：</strong></p>
+<ol>
+<li>对数组排序，确定各元素的位置。</li>
+<li>建立哈希表：数值 → 比它小的数字数量。</li>
+<li>遍历原数组，从哈希表中查出每个元素对应的数量。</li>
+</ol>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">class</span> <span style="color:#b06;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">smallerNumbersThanCurrent</span>(self, nums: List[<span style="color:#007020">int</span>]) <span style="color:#333">-&gt;</span> List[<span style="color:#007020">int</span>]:
+</span></span><span style="display:flex;"><span>        sorted_nums <span style="color:#333">=</span> <span style="color:#007020">sorted</span>(nums)
+</span></span><span style="display:flex;"><span>        d <span style="color:#333">=</span> {}
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> i, n <span style="color:#000;font-weight:bold">in</span> <span style="color:#007020">enumerate</span>(sorted_nums):
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">if</span> n <span style="color:#000;font-weight:bold">not</span> <span style="color:#000;font-weight:bold">in</span> d:
+</span></span><span style="display:flex;"><span>                d[n] <span style="color:#333">=</span> i
+</span></span><span style="display:flex;"><span>        rst <span style="color:#333">=</span> []
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> n <span style="color:#000;font-weight:bold">in</span> nums:
+</span></span><span style="display:flex;"><span>            rst<span style="color:#333">.</span>append(d[n])
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> rst
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="复杂度-1">复杂度</h3>
+<ul>
+<li>时间复杂度：<code>O(n log n)</code></li>
+<li>空间复杂度：<code>O(n)</code></li>
+</ul>
+<h2 id="计数排序-桶方法">计数排序（桶方法）</h2>
+<p>当可以使用哈希表时，也应该考虑能否用<strong>数组</strong>替代，也就是桶或计数的方法。如果取值范围有限且事先已知，这种做法尤其有效。</p>
+<p><strong>关键思路：</strong> 由于 <code>0 &lt;= nums[i] &lt;= 100</code>，可以使用长度固定为 101 的数组代替哈希表。这种方法称为<strong>计数排序</strong>，因为我们会统计每个值出现的次数。</p>
+<p><strong>算法步骤：</strong></p>
+<ol>
+<li>创建频次数组，统计每个数字出现的次数。</li>
+<li>将频次转换为累计数量，也就是前缀和。</li>
+<li>对每个元素，直接从数组中查询比它小的数字数量。</li>
+</ol>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">class</span> <span style="color:#b06;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">smallerNumbersThanCurrent</span>(self, nums: List[<span style="color:#007020">int</span>]) <span style="color:#333">-&gt;</span> List[<span style="color:#007020">int</span>]:
+</span></span><span style="display:flex;"><span>        lst <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">*</span> <span style="color:#00d;font-weight:bold">101</span>
+</span></span><span style="display:flex;"><span>        rst <span style="color:#333">=</span> []
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> n <span style="color:#000;font-weight:bold">in</span> nums:
+</span></span><span style="display:flex;"><span>            lst[n] <span style="color:#333">+=</span> <span style="color:#00d;font-weight:bold">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> i, n <span style="color:#000;font-weight:bold">in</span> <span style="color:#007020">enumerate</span>(lst):
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">if</span> i <span style="color:#333">!=</span> <span style="color:#00d;font-weight:bold">0</span>:
+</span></span><span style="display:flex;"><span>                lst[i] <span style="color:#333">+=</span> lst[i <span style="color:#333">-</span> <span style="color:#00d;font-weight:bold">1</span>] 
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> n <span style="color:#000;font-weight:bold">in</span> nums:
+</span></span><span style="display:flex;"><span>            rst<span style="color:#333">.</span>append(lst[n <span style="color:#333">-</span> <span style="color:#00d;font-weight:bold">1</span>] <span style="color:#080;font-weight:bold">if</span> n <span style="color:#333">&gt;=</span> <span style="color:#00d;font-weight:bold">1</span> <span style="color:#080;font-weight:bold">else</span> <span style="color:#00d;font-weight:bold">0</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> rst
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="复杂度-2">复杂度</h3>
+<ul>
+<li>时间复杂度：<code>O(n)</code></li>
+<li>空间复杂度：<code>O(n)</code></li>
+</ul>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/leetcode/robot-bounded-in-circle/">困于环中的机器人</a></span>
+  <span class="nav-next"></span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/combine/gh/highlightjs/cdn-release@%3cnil%3e/build/highlight.min.js,npm/@xiee/utils/js/load-highlight.js" defer></script>
+
+
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

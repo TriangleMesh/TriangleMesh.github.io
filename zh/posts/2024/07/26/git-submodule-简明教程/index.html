@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Git Submodule 简明教程 - Qingyun Qian</title>
+    <meta property="og:title" content="Git Submodule 简明教程 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="为方便说明，本文将本地的主模块称为“主模块”，主模块对应的 GitHub 仓库称为“主仓库”；本地的子模块称为“子模块”，子模块对应的 GitHub 仓库称为“子仓库”。
+[&amp;hellip;] 1 git clone &amp;lt;main_repo_url&amp;gt; 在主模块中添加子模块： 1 git submodule add &amp;lt;submodule_url&amp;gt; &amp;hellip;">
+      <meta property="og:description" content="为方便说明，本文将本地的主模块称为“主模块”，主模块对应的 GitHub 仓库称为“主仓库”；本地的子模块称为“子模块”，子模块对应的 GitHub 仓库称为“子仓库”。
+[&amp;hellip;] 1 git clone &amp;lt;main_repo_url&amp;gt; 在主模块中添加子模块： 1 git submodule add &amp;lt;submodule_url&amp;gt; &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+
+
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/07/26/git-submodule-simplified-tutorial/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/07/26/git-submodule-%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/07/26/git-submodule-simplified-tutorial/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>Git Submodule 简明教程</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-07-26
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<p>为方便说明，本文将本地的主模块称为“主模块”，主模块对应的 GitHub 仓库称为“主仓库”；本地的子模块称为“子模块”，子模块对应的 GitHub 仓库称为“子仓库”。</p>
+<h3 id="添加子模块与子仓库">添加子模块与子仓库</h3>
+<ol>
+<li>将主仓库克隆到本地：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git clone &lt;main_repo_url&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>在主模块中添加子模块：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git submodule add &lt;submodule_url&gt; &lt;submodule_repo_name&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>添加成功后，主模块目录中会出现子模块文件夹和 <code>.gitmodules</code> 文件。打开 <code>.gitmodules</code>，可以看到其中保存的子模块及子仓库信息。</li>
+</ul>
+</li>
+<li>将主模块的本地文件推送到 GitHub。</li>
+</ol>
+<h3 id="更新子模块与子仓库">更新子模块与子仓库</h3>
+<p>主仓库和子仓库的更新不会自动同步，需要手动操作。常见情况有以下两种。</p>
+<h4 id="根据子仓库更新主仓库">根据子仓库更新主仓库</h4>
+<ol>
+<li>如果已经修改子模块并将改动推送到子仓库，在主模块中运行以下命令来更新子模块：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git submodule update --remote
+</span></span></code></pre></td></tr></table>
+</div>
+</div>这样即可将本地文件同步到子模块的最新版本。</li>
+<li>将更新推送到主仓库。</li>
+</ol>
+<h4 id="根据主仓库更新子仓库">根据主仓库更新子仓库</h4>
+<ol>
+<li>在本地子模块目录中，使用以下命令更新子模块：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git submodule update
+</span></span></code></pre></td></tr></table>
+</div>
+</div>这会根据主仓库中提交的版本更新本地文件。</li>
+<li>将更新推送到子仓库。</li>
+</ol>
+<h3 id="删除子模块与子仓库">删除子模块与子仓库</h3>
+<ol>
+<li>取消子模块的初始化：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git submodule deinit &lt;submodule-name&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>删除子模块目录：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>git rm -r &lt;submodule-name&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>在主模块目录中，删除 <code>.git</code> 目录下与子模块有关的文件：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>rm -rf .git/modules/&lt;submodule-name&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><strong>注意</strong>：必要时可以使用 <code>-f</code> 选项强制删除。</li>
+</ol>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev"></span>
+  <span class="nav-next"><a href="/zh/posts/2024/07/26/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-hugo-%E5%92%8C-github-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/">如何使用 Hugo 和 GitHub 搭建博客</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/combine/gh/highlightjs/cdn-release@%3cnil%3e/build/highlight.min.js,npm/@xiee/utils/js/load-highlight.js" defer></script>
+
+
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

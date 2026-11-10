@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Shell 基础：管道与内建命令 - Qingyun Qian</title>
+    <meta property="og:title" content="Shell 基础：管道与内建命令 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="这篇文章是我参考教程，用 Rust 实现 Shell 过程中的总结与思考。
+[&amp;hellip;] Shell 本质上是用户与操作系统之间的交互界面。在终端输入命令后，Shell 会进行解析，将其转换为操作系统能够理解的命令或系统调用，最终通过系统调用接口与操作系统内核交互。
+实现 Shell 时，核心任务是处理用户输入，并对各个部分进行相应处理。
+例如，用户在终端输入：
+[&amp;hellip;] 1 &amp;hellip;">
+      <meta property="og:description" content="这篇文章是我参考教程，用 Rust 实现 Shell 过程中的总结与思考。
+[&amp;hellip;] Shell 本质上是用户与操作系统之间的交互界面。在终端输入命令后，Shell 会进行解析，将其转换为操作系统能够理解的命令或系统调用，最终通过系统调用接口与操作系统内核交互。
+实现 Shell 时，核心任务是处理用户输入，并对各个部分进行相应处理。
+例如，用户在终端输入：
+[&amp;hellip;] 1 &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+
+
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/10/28/shell-basics-pipelines-and-built-in-commands/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/10/28/shell-%E5%9F%BA%E7%A1%80%E7%AE%A1%E9%81%93%E4%B8%8E%E5%86%85%E5%BB%BA%E5%91%BD%E4%BB%A4/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/10/28/shell-basics-pipelines-and-built-in-commands/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>Shell 基础：管道与内建命令</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-10-28
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<p>这篇文章是我参考<a href="https://www.joshmcguigan.com/blog/build-your-own-shell-rust/?continueFlag=ec50636fc072c968484f031a257acd3d">教程</a>，用 Rust <a href="https://github.com/TriangleMesh/rust-shell">实现 Shell</a> 过程中的总结与思考。</p>
+<h2 id="简介">简介</h2>
+<p>Shell 本质上是用户与操作系统之间的交互界面。在终端输入命令后，Shell 会进行解析，将其转换为操作系统能够理解的命令或系统调用，最终通过系统调用接口与操作系统内核交互。</p>
+<p>实现 Shell 时，核心任务是处理用户输入，并对各个部分进行相应处理。</p>
+<p>例如，用户在终端输入：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rm -rf /path/to/directory
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>我们需要将其解析为：</p>
+<ul>
+<li>命令：<code>rm</code></li>
+<li>选项：<code>-rf</code></li>
+<li>参数：<code>/path/to/directory</code></li>
+</ul>
+<p>这些部分都需要分别处理，才能正确执行用户的意图。</p>
+<p>再看一个例子：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat access.log | grep <span style="background-color:#fff0f0">&#34;404&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这个命令包含管道操作，应当被解析为两个子命令：</p>
+<ol>
+<li>子命令一：<code>cat access.log</code>
+<ul>
+<li>命令：<code>cat</code></li>
+<li>参数：<code>access.log</code></li>
+</ul>
+</li>
+<li>子命令二：<code>grep &quot;404&quot;</code>
+<ul>
+<li>命令：<code>grep</code></li>
+<li>参数：<code>&quot;404&quot;</code></li>
+</ul>
+</li>
+</ol>
+<p>第一个子命令的输出会成为第二个子命令的输入。</p>
+<h3 id="rust-实现">Rust 实现</h3>
+<p>在 Rust 中，可以用管道符 <code>|</code> 将用户输入的命令字符串拆成多个子命令，再按空格将每个子命令拆为命令及其参数。示例代码如下：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span><span style="color:#080;font-weight:bold">mut</span><span style="color:#bbb"> </span>commands<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>input.trim().split(<span style="color:#04d;background-color:#fff0f0">&#39;|&#39;</span>).peekable();<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#080;font-weight:bold">while</span><span style="color:#bbb"> </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span><span style="color:#007020">Some</span>(subcommand)<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>commands.next()<span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span><span style="color:#080;font-weight:bold">mut</span><span style="color:#bbb"> </span>parts<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>subcommand.trim().split_whitespace();<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>action<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>parts.next().unwrap();<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>args<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>parts;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">match</span><span style="color:#bbb"> </span>action<span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#888">// Handle different commands here
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">        </span>_<span style="color:#bbb"> </span><span style="color:#333">=&gt;</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span><span style="color:#888">/* ... */</span><span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>在这个结构中：</p>
+<ul>
+<li><code>commands</code> 是按管道符拆分得到的子命令迭代器。</li>
+<li><code>subcommand</code> 是当前处理的子命令字符串。</li>
+<li><code>action</code> 是子命令中的命令部分。</li>
+<li><code>args</code> 是子命令的参数。</li>
+</ul>
+<h2 id="管道">管道</h2>
+<h3 id="管道的概念">管道的概念</h3>
+<p>在 Shell 中，可以使用管道符 <code>|</code>，将一个命令的输出传给下一个命令作为输入。例如：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls | grep <span style="background-color:#fff0f0">&#34;Cargo&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>执行过程如下：</p>
+<ol>
+<li><code>ls</code> 列出当前目录中的所有文件。</li>
+<li>管道符 <code>|</code> 将 <code>ls</code> 的输出传给 <code>grep</code>。</li>
+<li><code>grep &quot;Cargo&quot;</code> 从输入中筛选出包含“Cargo”的行，并输出结果。</li>
+</ol>
+<h3 id="管道的工作原理">管道的工作原理</h3>
+<p>要在 Shell 中实现管道，需要控制子进程的标准输入（<code>stdin</code>）和标准输出（<code>stdout</code>）。具体步骤为：</p>
+<ol>
+<li>创建第一个子进程，将其 <code>stdout</code> 设置为管道，以便把输出传给下一个进程。</li>
+<li>对于后续的每个子进程：
+<ul>
+<li>将其 <code>stdin</code> 设置为前一个进程的 <code>stdout</code>。</li>
+<li>如果后面还有进程，则将其 <code>stdout</code> 也设置为管道。</li>
+</ul>
+</li>
+</ol>
+<h3 id="rust-实现-1">Rust 实现</h3>
+<p>使用 Rust 标准库中的 <code>Command</code> 和 <code>Stdio</code>，可以方便地实现管道操作。下面演示如何连接两个命令：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">use</span><span style="color:#bbb"> </span>std::process::{Command,<span style="color:#bbb"> </span>Stdio};<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#080;font-weight:bold">fn</span> <span style="color:#06b;font-weight:bold">main</span>()<span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Create the first command, setting stdout to a pipe
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>ls<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>Command::new(<span style="background-color:#fff0f0">&#34;ls&#34;</span>)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.stdout(Stdio::piped())<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.spawn()<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.expect(<span style="background-color:#fff0f0">&#34;Failed to execute ls&#34;</span>);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Get the stdout of the first command
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>ls_stdout<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>ls.stdout.expect(<span style="background-color:#fff0f0">&#34;Failed to capture ls stdout&#34;</span>);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Create the second command, using the stdout of the first command as stdin
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>grep<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>Command::new(<span style="background-color:#fff0f0">&#34;grep&#34;</span>)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.arg(<span style="background-color:#fff0f0">&#34;Cargo&#34;</span>)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.stdin(Stdio::from(ls_stdout))<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.stdout(Stdio::piped())<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.spawn()<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.expect(<span style="background-color:#fff0f0">&#34;Failed to execute grep&#34;</span>);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Get the output of the second command
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>output<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>grep<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.wait_with_output()<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.expect(<span style="background-color:#fff0f0">&#34;Failed to wait on grep&#34;</span>);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Output the result
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span>println!(<span style="background-color:#fff0f0">&#34;</span><span style="background-color:#eee">{}</span><span style="background-color:#fff0f0">&#34;</span>,<span style="color:#bbb"> </span><span style="color:#007020">String</span>::from_utf8_lossy(<span style="color:#333">&amp;</span>output.stdout));<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="实现要点">实现要点</h3>
+<ol>
+<li><strong>配置子进程的输入输出</strong>：
+<ul>
+<li>使用 <code>stdout(Stdio::piped())</code>，将子进程的标准输出重定向到管道。</li>
+<li>对于需要读取上一个命令输出的子进程，使用 <code>stdin(Stdio::from(previous_stdout))</code>。</li>
+</ul>
+</li>
+<li><strong>管理子进程生命周期</strong>：
+<ul>
+<li>使用 <code>.spawn()</code> 启动子进程。</li>
+<li>对于需要获取输出的子进程，使用 <code>.wait_with_output()</code> 等待其结束并取得输出。</li>
+</ul>
+</li>
+<li><strong>错误处理</strong>：
+<ul>
+<li>在各个步骤中使用 <code>expect</code> 或 <code>if let Err(e) = ...</code> 处理可能出现的错误，提高程序的健壮性。</li>
+</ul>
+</li>
+</ol>
+<h2 id="处理内建命令">处理内建命令</h2>
+<h3 id="为什么需要内建命令">为什么需要内建命令</h3>
+<p>某些命令（例如 <code>cd</code>）需要修改 Shell 进程自身的状态。<code>cd</code> 会改变当前工作目录；如果把它实现为外部命令，也就是子进程，它只能改变子进程的工作目录，无法影响父进程，也就是 Shell。</p>
+<p>因此，这类内建命令需要直接在 Shell 中实现，才能修改 Shell 进程的状态。</p>
+<h3 id="代码示例">代码示例</h3>
+<p>处理用户输入时，可以用 <code>match</code> 语句对内建命令进行特殊处理。例如：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">use</span><span style="color:#bbb"> </span>std::env;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#080;font-weight:bold">use</span><span style="color:#bbb"> </span>std::path::Path;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#080;font-weight:bold">match</span><span style="color:#bbb"> </span>action<span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="background-color:#fff0f0">&#34;cd&#34;</span><span style="color:#bbb"> </span><span style="color:#333">=&gt;</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#888">// Get the target directory, defaulting to the home directory
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">        </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>new_dir<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>args.peekable().peek().map_or(<span style="background-color:#fff0f0">&#34;~&#34;</span>,<span style="color:#bbb"> </span><span style="color:#333">|</span>x<span style="color:#333">|</span><span style="color:#bbb"> </span><span style="color:#333">*</span>x);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span>root<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>Path::new(new_dir);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#080;font-weight:bold">if</span><span style="color:#bbb"> </span><span style="color:#080;font-weight:bold">let</span><span style="color:#bbb"> </span><span style="color:#007020">Err</span>(e)<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span>env::set_current_dir(<span style="color:#333">&amp;</span>root)<span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>eprintln!(<span style="background-color:#fff0f0">&#34;cd: </span><span style="background-color:#eee">{}</span><span style="background-color:#fff0f0">&#34;</span>,<span style="color:#bbb"> </span>e);<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#888">// After executing a built-in command, there&#39;s no need to handle subsequent pipelines
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">        </span>previous_command<span style="color:#bbb"> </span><span style="color:#333">=</span><span style="color:#bbb"> </span><span style="color:#007020">None</span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>},<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#888">// Handle other commands
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#bbb">    </span>_<span style="color:#bbb"> </span><span style="color:#333">=&gt;</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span><span style="color:#888">/* ... */</span><span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>在这个例子中：</p>
+<ul>
+<li><code>env::set_current_dir</code> 用于改变当前工作目录。</li>
+<li>如果修改失败，会输出错误信息。</li>
+<li>执行内建命令后，将 <code>previous_command</code> 设置为 <code>None</code>，表示不需要继续处理管道。</li>
+</ul>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2024/10/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%8D%E8%B4%B9-apple-%E5%BC%80%E5%8F%91%E8%80%85%E8%B4%A6%E5%8F%B7%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95/">如何使用免费 Apple 开发者账号进行本地测试</a></span>
+  <span class="nav-next"><a href="/zh/posts/2025/01/12/%E8%87%AA%E6%88%91%E4%B8%8E%E5%BD%92%E5%B1%9E%E5%93%B2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%88%86%E7%A6%BB%E6%82%AC%E7%BD%AE%E4%B8%8E%E5%92%8C%E8%A7%A3/">自我与归属：哲学中的分离、悬置与和解</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/combine/gh/highlightjs/cdn-release@%3cnil%3e/build/highlight.min.js,npm/@xiee/utils/js/load-highlight.js" defer></script>
+
+
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

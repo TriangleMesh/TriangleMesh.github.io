@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>如何使用 Hugo 和 GitHub 搭建博客 - Qingyun Qian</title>
+    <meta property="og:title" content="如何使用 Hugo 和 GitHub 搭建博客 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="在这些资料中，我尤其推荐 Hugo 官方文档。它更新及时，内容详细，也比较容易阅读；其他网上教程可能已经过时。跟着 Quick Start 就能搭起博客框架。之后可以根据需要修改主题文件，初期重点关注 config.toml 和 content 文件夹，并使用 hugo server 在本地预览改动。
+[&amp;hellip;] 也可以参考 Hugo 文档：目录结构。
+[&amp;hellip;] &amp;hellip;">
+      <meta property="og:description" content="在这些资料中，我尤其推荐 Hugo 官方文档。它更新及时，内容详细，也比较容易阅读；其他网上教程可能已经过时。跟着 Quick Start 就能搭起博客框架。之后可以根据需要修改主题文件，初期重点关注 config.toml 和 content 文件夹，并使用 hugo server 在本地预览改动。
+[&amp;hellip;] 也可以参考 Hugo 文档：目录结构。
+[&amp;hellip;] &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/07/26/how-to-build-a-blog-with-hugo-and-github/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/07/26/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-hugo-%E5%92%8C-github-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/07/26/how-to-build-a-blog-with-hugo-and-github/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>如何使用 Hugo 和 GitHub 搭建博客</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-07-26
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<h2 id="为什么选择-hugo">为什么选择 Hugo</h2>
+<ul>
+<li><strong>容易上手</strong>：Hugo 提供大量现成模板，几乎不需要前端知识，就能快速搭建网站。</li>
+<li><strong>页面生成速度快</strong>：相比我之前使用的 Hexo，Hugo 生成页面的速度明显更快。这是因为 Hugo 使用预编译模板，减少了渲染开销，并采用编译速度和运行性能都很出色的 Go 语言编写。</li>
+<li><strong>模板美观</strong>：Hugo 的模板整体上比 Hexo 更简洁。我看过不少博客后，觉得目前使用的这个 Hugo 模板在设计上最合心意。</li>
+<li><strong>对 Go 的亲切感</strong>：我的第一个 Web 后端项目就是用 Go 写的，因此对这门语言有一些感情。虽然使用 Hugo 搭建博客并不需要直接编写多少 Go 代码，这种联系还是影响了我的选择。</li>
+</ul>
+<h2 id="搭建过程中参考的资料">搭建过程中参考的资料</h2>
+<ul>
+<li><strong><a href="https://gohugo.io/documentation/">Hugo 官方文档</a></strong></li>
+<li><strong>使用 GitHub 和 Hugo 搭建网站的教程</strong></li>
+<li><strong>GitHub 上使用同一主题的其他用户的博客和仓库</strong></li>
+<li><strong><a href="https://themes.gohugo.io/">Hugo 主题官网</a></strong></li>
+</ul>
+<blockquote>
+<p>在这些资料中，我尤其推荐 <a href="https://gohugo.io/documentation/">Hugo 官方文档</a>。它更新及时，内容详细，也比较容易阅读；其他网上教程可能已经过时。跟着 <a href="https://gohugo.io/getting-started/quick-start/">Quick Start</a> 就能搭起博客框架。之后可以根据需要修改主题文件，初期重点关注 <code>config.toml</code> 和 <code>content</code> 文件夹，并使用 <code>hugo server</code> 在本地预览改动。</p>
+</blockquote>
+<h2 id="文件结构">文件结构</h2>
+<blockquote>
+<p>也可以参考 <a href="https://gohugo.io/getting-started/directory-structure/">Hugo 文档：目录结构</a>。</p>
+</blockquote>
+<h3 id="content-和-public"><code>content</code> 和 <code>public</code></h3>
+<ul>
+<li><code>content</code> 文件夹保存博客的原始 Markdown 文件。</li>
+<li><code>public</code> 文件夹保存 Hugo 根据 Markdown 自动生成的 HTML 文件，之后会将它们推送到名为 <code>&lt;replace_with_your_github_username&gt;.github.io</code> 的 GitHub 仓库。</li>
+<li><code>public</code> 中的文件是自动生成的，通常不需要手动修改。运行 <code>hugo</code> 就会自动转换新添加的文件。不过，仅仅删除 <code>content</code> 中的文件，并不会自动删除 <code>public</code> 中对应的旧 HTML 文件。虽然保留旧文件未必影响显示，但会让项目结构不够整洁。我的做法是删除 <code>public</code> 目录下除 <code>.git</code> 文件之外的所有文件，再让 Hugo 按当前内容重新生成 HTML。</li>
+</ul>
+<h3 id="themes"><code>themes</code></h3>
+<ul>
+<li><code>themes</code> 文件夹保存 Hugo 主题文件，其中包括：
+<ul>
+<li><code>exampleSite</code> 文件夹：提供示例网站信息。建议将其中的 <code>.toml</code> 文件，以及 <code>content</code> 和 <code>static</code> 文件夹复制到博客项目的对应位置进行测试。</li>
+<li><code>layouts</code> 和 <code>static</code> 文件夹：包含构建网站结构及渲染效果的 HTML、CSS 文件。之后可以修改这些文件，以及博客项目中的其他配置文件，调整网站布局和样式。</li>
+</ul>
+</li>
+</ul>
+<h2 id="github-仓库">GitHub 仓库</h2>
+<h3 id="创建仓库">创建仓库</h3>
+<p>如果使用 GitHub 托管项目文件，一般需要三个仓库：</p>
+<ol>
+<li>保存整个站点信息的仓库，名称可以自定。</li>
+<li>保存 <code>public</code> 文件夹中 HTML 文件的仓库，名称为 <code>&lt;replace_with_your_github_username&gt;.github.io</code>。这个仓库必须使用该名称，它也将成为博客的网址。</li>
+<li>主题仓库（可选）。虽然很多教程建议直接使用原主题仓库，我还是将主题 fork 到了自己的账号下，方便管理和维护。</li>
+</ol>
+<blockquote>
+<p>在这三个仓库中，第一个仓库是第二、第三个仓库的主仓库。推荐使用 submodule 管理它们，具体可以参考我的另一篇<a href="https://trianglemesh.github.io/blog/2024/07/26/git-submodule-simplified-tutorial/">博客文章</a>。也可以直接将第二、第三个仓库克隆到第一个仓库中进行管理。</p>
+</blockquote>
+<h3 id="使用-github-actions-自动部署">使用 GitHub Actions 自动部署</h3>
+<ul>
+<li>手动推送文件比较繁琐，因此也可以使用 GitHub Actions 自动部署。这样每次推送更新时，GitHub 都会自动重新生成并部署网站文件。</li>
+</ul>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2024/07/26/git-submodule-%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/">Git Submodule 简明教程</a></span>
+  <span class="nav-next"><a href="/zh/posts/2024/09/29/mips-%E6%8C%87%E4%BB%A4%E9%9B%86%E4%B8%8E%E6%9C%BA%E5%99%A8%E7%A0%81%E7%94%9F%E6%88%90/">MIPS 指令集与机器码生成</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

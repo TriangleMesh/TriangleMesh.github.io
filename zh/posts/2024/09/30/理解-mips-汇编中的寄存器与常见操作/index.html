@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>理解 MIPS 汇编中的寄存器与常见操作 - Qingyun Qian</title>
+    <meta property="og:title" content="理解 MIPS 汇编中的寄存器与常见操作 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="MIPS 提供 32 个通用寄存器，根据用途划分为不同类别。
+[&amp;hellip;] 用途：$t0 到 $t9 是临时寄存器，用于保存临时数据。它们的值不需要跨函数调用保留，因此在函数执行过程中可能被覆盖。
+使用场景：
+[&amp;hellip;] 示例：
+[&amp;hellip;] 1 addi $t0, $0, 10 # Store 10 in $t0 1.2 保存寄存器（$s0 - $s7） 用途：$s0  &amp;hellip;">
+      <meta property="og:description" content="MIPS 提供 32 个通用寄存器，根据用途划分为不同类别。
+[&amp;hellip;] 用途：$t0 到 $t9 是临时寄存器，用于保存临时数据。它们的值不需要跨函数调用保留，因此在函数执行过程中可能被覆盖。
+使用场景：
+[&amp;hellip;] 示例：
+[&amp;hellip;] 1 addi $t0, $0, 10 # Store 10 in $t0 1.2 保存寄存器（$s0 - $s7） 用途：$s0  &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+
+
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/09/30/understanding-registers-and-common-operations-in-mips-assembly/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/09/30/%E7%90%86%E8%A7%A3-mips-%E6%B1%87%E7%BC%96%E4%B8%AD%E7%9A%84%E5%AF%84%E5%AD%98%E5%99%A8%E4%B8%8E%E5%B8%B8%E8%A7%81%E6%93%8D%E4%BD%9C/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/09/30/understanding-registers-and-common-operations-in-mips-assembly/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>理解 MIPS 汇编中的寄存器与常见操作</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-09-30
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<h2 id="1-mips-汇编中的寄存器类型">1. MIPS 汇编中的寄存器类型</h2>
+<p>MIPS 提供 32 个通用寄存器，根据用途划分为不同类别。</p>
+<h3 id="1-1-临时寄存器-t0-t9">1.1 临时寄存器（$t0 - $t9）</h3>
+<p><strong>用途</strong>：<code>$t0</code> 到 <code>$t9</code> 是临时寄存器，用于保存临时数据。它们的值不需要跨函数调用保留，因此在函数执行过程中可能被覆盖。</p>
+<p><strong>使用场景</strong>：</p>
+<ul>
+<li>短期计算结果：保存中间结果或临时变量。</li>
+<li>局部操作：在当前代码块中使用，函数调用后无需保留。</li>
+</ul>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">addi</span> <span style="color:#036;font-weight:bold">$t0</span>, <span style="color:#036;font-weight:bold">$0</span>, <span style="color:#00d;font-weight:bold">10</span>  <span style="color:#888"># Store 10 in $t0
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="1-2-保存寄存器-s0-s7">1.2 保存寄存器（$s0 - $s7）</h3>
+<p><strong>用途</strong>：<code>$s0</code> 到 <code>$s7</code> 是保存寄存器，用于存储需要跨函数调用保留的数据。调用方与被调用方共同负责确保这些寄存器在函数调用前后的值保持不变。</p>
+<p><strong>使用场景</strong>：适合保存全局变量或需要跨函数调用持续存在的数据。</p>
+<ul>
+<li>长期变量存储：当变量需要在多个函数之间共享或保留时，应将其存入 <code>$s</code> 寄存器。</li>
+<li>跨函数调用的数据：调用其他函数之前需要保留的数据，应放在 <code>$s</code> 寄存器中。</li>
+</ul>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">addi</span> <span style="color:#036;font-weight:bold">$s0</span>, <span style="color:#036;font-weight:bold">$zero</span>, <span style="color:#00d;font-weight:bold">100</span>  <span style="color:#888"># Store 100 in $s0
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="1-3-参数寄存器-a0-a3">1.3 参数寄存器（$a0 - $a3）</h3>
+<p><strong>用途</strong>：<code>$a0</code> 到 <code>$a3</code> 是参数寄存器，用于在函数调用时传递参数。在系统调用中，它们也用于传递参数。</p>
+<p><strong>使用场景</strong>：</p>
+<ul>
+<li>函数调用前：将要传递给被调用函数的参数放入 <code>$a0</code> 到 <code>$a3</code>。</li>
+<li>系统调用前：将所需参数，例如待打印字符串的地址或一个整数，放入 <code>$a0</code>。</li>
+</ul>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#00d;font-weight:bold">5</span>  <span style="color:#888"># Pass 5 as an argument
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="1-4-返回值寄存器-v0-v1">1.4 返回值寄存器（$v0 - $v1）</h3>
+<p><strong>用途</strong>：<code>$v0</code> 和 <code>$v1</code> 是返回值寄存器，用于保存函数返回值。在系统调用中，<code>$v0</code> 还用于指定系统调用编号。</p>
+<p><strong>使用场景</strong>：</p>
+<ul>
+<li>函数返回前：将返回值放入 <code>$v0</code>；如有第二个返回值，则使用 <code>$v1</code>。</li>
+<li>系统调用前：将系统调用编号放入 <code>$v0</code>。</li>
+<li>系统调用后：系统调用的结果，例如读取到的值，保存在 <code>$v0</code> 中。</li>
+</ul>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">1</span>      <span style="color:#888"># System call 1: Print integer
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">move</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">$s0</span>  <span style="color:#888"># Pass the integer to be printed in $a0
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">syscall</span>        <span style="color:#888"># Execute the system call
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="1-5-特殊用途寄存器">1.5 特殊用途寄存器</h3>
+<ul>
+<li><strong>$zero（$0）</strong>：始终保存数值 0，常用于需要零值的操作。</li>
+<li><strong>$at</strong>：保留给汇编器使用，通常不在代码中直接使用。</li>
+<li><strong>$k0 和 $k1</strong>：保留给操作系统，主要用于异常处理。</li>
+<li><strong>$gp</strong>：全局指针寄存器，用于访问全局数据。</li>
+<li><strong>$sp</strong>：栈指针，指向当前栈顶。</li>
+<li><strong>$fp</strong>：帧指针，指向当前栈帧。</li>
+<li><strong>$ra</strong>：返回地址寄存器，保存函数的返回地址。</li>
+<li><strong>hi 和 lo</strong>：用于保存乘除运算结果的高位与低位。</li>
+</ul>
+<h2 id="2-mips-汇编中的常见操作">2. MIPS 汇编中的常见操作</h2>
+<h3 id="2-1-立即数操作">2.1 立即数操作</h3>
+<p><code>addi</code> 指令将立即数与寄存器中的值相加，并将结果存入目标寄存器。</p>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">addi</span> <span style="color:#036;font-weight:bold">$t0</span>, <span style="color:#036;font-weight:bold">$zero</span>, <span style="color:#00d;font-weight:bold">10</span>  <span style="color:#888"># $t0 = $zero + 10
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2-2-寄存器加法">2.2 寄存器加法</h3>
+<p><code>add</code> 指令将两个寄存器的值相加，并将结果存入目标寄存器。</p>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">add</span> <span style="color:#036;font-weight:bold">$s0</span>, <span style="color:#036;font-weight:bold">$t0</span>, <span style="color:#036;font-weight:bold">$t1</span>  <span style="color:#888"># $s0 = $t0 + $t1
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2-3-系统调用">2.3 系统调用</h3>
+<p><code>syscall</code> 指令用于发起系统调用。系统调用编号放在 <code>$v0</code> 中，参数通过 <code>$a0</code> 到 <code>$a3</code> 传递；如果有返回值，则保存在 <code>$v0</code> 中。</p>
+<p><strong>示例</strong>：打印整数。</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">1</span>      <span style="color:#888"># System call 1: Print integer
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#00d;font-weight:bold">42</span>     <span style="color:#888"># Store 42 in $a0
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">syscall</span>        <span style="color:#888"># Execute the system call, printing 42
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2-4-打印整数">2.4 打印整数</h3>
+<p>使用系统调用编号 <code>1</code> 打印整数，整数值通过 <code>$a0</code> 传入。</p>
+<p><strong>示例</strong>：</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">1</span>      <span style="color:#888"># System call 1: Print integer
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">move</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">$s0</span>  <span style="color:#888"># Move the value of $s0 into $a0
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">syscall</span>        <span style="color:#888"># Execute the system call
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2-5-打印字符串">2.5 打印字符串</h3>
+<p>使用系统调用编号 <code>4</code> 打印字符串，字符串地址通过 <code>$a0</code> 传入。</p>
+<p><strong>示例</strong>：打印空格和换行。</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#00c">.data</span>
+</span></span><span style="display:flex;"><span><span style="color:#970;font-weight:bold">space:</span>    <span style="color:#00c">.asciiz</span> <span style="background-color:#fff0f0">&#34; &#34;</span>    <span style="color:#888"># Define a space character
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#970;font-weight:bold">newline:</span>  <span style="color:#00c">.asciiz</span> <span style="background-color:#fff0f0">&#34;\n&#34;</span>   <span style="color:#888"># Define a newline character
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span>
+</span></span><span style="display:flex;"><span><span style="color:#00c">.text</span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">4</span>          <span style="color:#888"># System call 4: Print string
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">la</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">space</span>      <span style="color:#888"># Load the address of the space into $a0
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">syscall</span>            <span style="color:#888"># Print space
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">4</span>          <span style="color:#888"># System call to print newline
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">la</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">newline</span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">syscall</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2-6-打印多个整数">2.6 打印多个整数</h3>
+<p><strong>示例</strong>：打印两个整数，中间用空格分隔。</p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#00c">.data</span>
+</span></span><span style="display:flex;"><span><span style="color:#970;font-weight:bold">space:</span>    <span style="color:#00c">.asciiz</span> <span style="background-color:#fff0f0">&#34; &#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#00c">.text</span>
+</span></span><span style="display:flex;"><span><span style="color:#888"># Assume $s0 and $s1 contain the integers to be printed
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">1</span>          <span style="color:#888"># Print the first integer
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">move</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">$s0</span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">syscall</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">4</span>          <span style="color:#888"># Print space
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">la</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">space</span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">syscall</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">li</span> <span style="color:#036;font-weight:bold">$v0</span>, <span style="color:#00d;font-weight:bold">1</span>          <span style="color:#888"># Print the second integer
+</span></span></span><span style="display:flex;"><span><span style="color:#888"></span><span style="color:#06b;font-weight:bold">move</span> <span style="color:#036;font-weight:bold">$a0</span>, <span style="color:#036;font-weight:bold">$s1</span>
+</span></span><span style="display:flex;"><span><span style="color:#06b;font-weight:bold">syscall</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2024/09/29/priorityqueue-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%92%E5%BA%8F%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F/">PriorityQueue 自定义排序的几种方式</a></span>
+  <span class="nav-next"><a href="/zh/posts/2024/10/21/%E5%B8%B8%E8%A7%81%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E7%9A%84%E6%A0%87%E5%87%86%E5%B7%AE%E8%AE%A1%E7%AE%97/">常见概率分布的标准差计算</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/combine/gh/highlightjs/cdn-release@%3cnil%3e/build/highlight.min.js,npm/@xiee/utils/js/load-highlight.js" defer></script>
+
+
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

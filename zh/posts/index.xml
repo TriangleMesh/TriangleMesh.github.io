@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>文章 on Qingyun Qian</title>
+    <link>https://TriangleMesh.github.io/zh/posts/</link>
+    <description>Recent content in 文章 on Qingyun Qian</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 10 Nov 2026 00:00:00 -0800</lastBuildDate>
+    <atom:link href="https://TriangleMesh.github.io/zh/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>从任务管理到行动设计：我如何用 AI 重新思考 GTD</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2026/11/10/%E4%BB%8E%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E5%88%B0%E8%A1%8C%E5%8A%A8%E8%AE%BE%E8%AE%A1%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8-ai-%E9%87%8D%E6%96%B0%E6%80%9D%E8%80%83-gtd/</link>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0800</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2026/11/10/%E4%BB%8E%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E5%88%B0%E8%A1%8C%E5%8A%A8%E8%AE%BE%E8%AE%A1%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8-ai-%E9%87%8D%E6%96%B0%E6%80%9D%E8%80%83-gtd/</guid>
+      <description>最近一直在尝试用 AI 优化自己做事的工作流。一方面，是尝试把一些工作交给 AI 自动化处理；另一方面，则是开始重新思考过去切分任务的逻辑：不仅让 AI 参与</description>
+    </item>
+    <item>
+      <title>自我与归属：哲学中的分离、悬置与和解</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2025/01/12/%E8%87%AA%E6%88%91%E4%B8%8E%E5%BD%92%E5%B1%9E%E5%93%B2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%88%86%E7%A6%BB%E6%82%AC%E7%BD%AE%E4%B8%8E%E5%92%8C%E8%A7%A3/</link>
+      <pubDate>Sun, 12 Jan 2025 13:56:05 -0800</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2025/01/12/%E8%87%AA%E6%88%91%E4%B8%8E%E5%BD%92%E5%B1%9E%E5%93%B2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%88%86%E7%A6%BB%E6%82%AC%E7%BD%AE%E4%B8%8E%E5%92%8C%E8%A7%A3/</guid>
+      <description>现代与当代哲学常常以批判和逻辑为中心，将自我与世界分离。自我从原有的关系网络中被抽离，成为一个孤立的存在。这种分离为哲学带来清晰性的同时，也</description>
+    </item>
+    <item>
+      <title>Shell 基础：管道与内建命令</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/10/28/shell-%E5%9F%BA%E7%A1%80%E7%AE%A1%E9%81%93%E4%B8%8E%E5%86%85%E5%BB%BA%E5%91%BD%E4%BB%A4/</link>
+      <pubDate>Mon, 28 Oct 2024 23:55:01 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/10/28/shell-%E5%9F%BA%E7%A1%80%E7%AE%A1%E9%81%93%E4%B8%8E%E5%86%85%E5%BB%BA%E5%91%BD%E4%BB%A4/</guid>
+      <description>这篇文章是我参考教程，用 Rust 实现 Shell 过程中的总结与思考。 简介 Shell 本质上是用户与操作系统之间的交互界面。在终端输入命令后，Shell 会进行解析，将其</description>
+    </item>
+    <item>
+      <title>如何使用免费 Apple 开发者账号进行本地测试</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/10/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%8D%E8%B4%B9-apple-%E5%BC%80%E5%8F%91%E8%80%85%E8%B4%A6%E5%8F%B7%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95/</link>
+      <pubDate>Sun, 27 Oct 2024 00:33:41 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/10/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%8D%E8%B4%B9-apple-%E5%BC%80%E5%8F%91%E8%80%85%E8%B4%A6%E5%8F%B7%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95/</guid>
+      <description>在 iOS 开发中，Apple 为个人提供免费的开发者账号。虽然免费账号相较于付费版本存在一些限制，但仍可用于应用的本地测试和调试。本文将介绍如何使用</description>
+    </item>
+    <item>
+      <title>常见概率分布的标准差计算</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/10/21/%E5%B8%B8%E8%A7%81%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E7%9A%84%E6%A0%87%E5%87%86%E5%B7%AE%E8%AE%A1%E7%AE%97/</link>
+      <pubDate>Mon, 21 Oct 2024 15:58:43 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/10/21/%E5%B8%B8%E8%A7%81%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E7%9A%84%E6%A0%87%E5%87%86%E5%B7%AE%E8%AE%A1%E7%AE%97/</guid>
+      <description>1. 二项分布 定义 二项分布适用于相互独立的重复试验，每次试验只有成功或失败两种可能结果。设每次试验成功的概率为 ( p )，失败的概率为 ( 1 - p )，试</description>
+    </item>
+    <item>
+      <title>理解 MIPS 汇编中的寄存器与常见操作</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/09/30/%E7%90%86%E8%A7%A3-mips-%E6%B1%87%E7%BC%96%E4%B8%AD%E7%9A%84%E5%AF%84%E5%AD%98%E5%99%A8%E4%B8%8E%E5%B8%B8%E8%A7%81%E6%93%8D%E4%BD%9C/</link>
+      <pubDate>Mon, 30 Sep 2024 15:05:14 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/09/30/%E7%90%86%E8%A7%A3-mips-%E6%B1%87%E7%BC%96%E4%B8%AD%E7%9A%84%E5%AF%84%E5%AD%98%E5%99%A8%E4%B8%8E%E5%B8%B8%E8%A7%81%E6%93%8D%E4%BD%9C/</guid>
+      <description>1. MIPS 汇编中的寄存器类型 MIPS 提供 32 个通用寄存器，根据用途划分为不同类别。 1.1 临时寄存器（$t0 - $t9） 用途：$t0 到 $t9 是临时寄存器，用于保存临时</description>
+    </item>
+    <item>
+      <title>PriorityQueue 自定义排序的几种方式</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/09/29/priorityqueue-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%92%E5%BA%8F%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F/</link>
+      <pubDate>Sun, 29 Sep 2024 16:24:31 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/09/29/priorityqueue-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%92%E5%BA%8F%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F/</guid>
+      <description>Java 的 PriorityQueue 默认采用自然顺序排序，但也可以通过多种方式自定义排序规则。本文介绍三种常见方法，并分析可能出现的错误及其解决方式。 1. 实现 Comparable 接口 让对象实</description>
+    </item>
+    <item>
+      <title>MIPS 指令集与机器码生成</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/09/29/mips-%E6%8C%87%E4%BB%A4%E9%9B%86%E4%B8%8E%E6%9C%BA%E5%99%A8%E7%A0%81%E7%94%9F%E6%88%90/</link>
+      <pubDate>Sun, 29 Sep 2024 16:07:04 -0700</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/09/29/mips-%E6%8C%87%E4%BB%A4%E9%9B%86%E4%B8%8E%E6%9C%BA%E5%99%A8%E7%A0%81%E7%94%9F%E6%88%90/</guid>
+      <description>MIPS 指令集概览 MIPS 指令集采用 32 位定长指令，根据字段格式和用途分为多种类型。 主要指令类型 R 型指令：用于寄存器之间的操作。 opcode | rs | rt | rd | shamt | funct I 型</description>
+    </item>
+    <item>
+      <title>如何使用 Hugo 和 GitHub 搭建博客</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/07/26/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-hugo-%E5%92%8C-github-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</link>
+      <pubDate>Fri, 26 Jul 2024 19:47:00 +0800</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/07/26/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8-hugo-%E5%92%8C-github-%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2/</guid>
+      <description>为什么选择 Hugo 容易上手：Hugo 提供大量现成模板，几乎不需要前端知识，就能快速搭建网站。 页面生成速度快：相比我之前使用的 Hexo，Hugo 生成</description>
+    </item>
+    <item>
+      <title>Git Submodule 简明教程</title>
+      <link>https://TriangleMesh.github.io/zh/posts/2024/07/26/git-submodule-%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/</link>
+      <pubDate>Fri, 26 Jul 2024 00:54:14 +0800</pubDate>
+      <guid>https://TriangleMesh.github.io/zh/posts/2024/07/26/git-submodule-%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/</guid>
+      <description>为方便说明，本文将本地的主模块称为“主模块”，主模块对应的 GitHub 仓库称为“主仓库”；本地的子模块称为“子模块”，子模块对应的 GitHub 仓库称为“子仓库”</description>
+    </item>
+  </channel>
+</rss>

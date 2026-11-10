@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>常见概率分布的标准差计算 - Qingyun Qian</title>
+    <meta property="og:title" content="常见概率分布的标准差计算 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="二项分布适用于相互独立的重复试验，每次试验只有成功或失败两种可能结果。设每次试验成功的概率为 ( p )，失败的概率为 ( 1 - p )，试验次数为 ( n )。
+[&amp;hellip;] $$ \sigma = \sqrt{n \cdot p \cdot (1 - p)} $$
+[&amp;hellip;] 假设抛掷一枚均匀硬币 ( n ) 次，计算正面朝上（成功）的次数的标准差。
+[&amp;hellip;]  &amp;hellip;">
+      <meta property="og:description" content="二项分布适用于相互独立的重复试验，每次试验只有成功或失败两种可能结果。设每次试验成功的概率为 ( p )，失败的概率为 ( 1 - p )，试验次数为 ( n )。
+[&amp;hellip;] $$ \sigma = \sqrt{n \cdot p \cdot (1 - p)} $$
+[&amp;hellip;] 假设抛掷一枚均匀硬币 ( n ) 次，计算正面朝上（成功）的次数的标准差。
+[&amp;hellip;]  &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/10/21/standard-deviation-calculation-for-common-probability-distributions/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/10/21/%E5%B8%B8%E8%A7%81%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E7%9A%84%E6%A0%87%E5%87%86%E5%B7%AE%E8%AE%A1%E7%AE%97/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/10/21/standard-deviation-calculation-for-common-probability-distributions/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>常见概率分布的标准差计算</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-10-21
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<h2 id="1-二项分布">1. 二项分布</h2>
+<h3 id="定义">定义</h3>
+<p>二项分布适用于相互独立的重复试验，每次试验只有成功或失败两种可能结果。设每次试验成功的概率为 ( p )，失败的概率为 ( 1 - p )，试验次数为 ( n )。</p>
+<h3 id="标准差公式">标准差公式</h3>
+<p>$$
+<br>
+\sigma = \sqrt{n \cdot p \cdot (1 - p)}
+<br>
+$$</p>
+<h3 id="说明">说明</h3>
+<ul>
+<li>( n ): 试验次数。</li>
+<li>( p ): 成功的概率。</li>
+<li>( 1 - p ): 失败的概率。</li>
+</ul>
+<h3 id="示例">示例</h3>
+<p>假设抛掷一枚均匀硬币 ( n ) 次，计算正面朝上（成功）的次数的标准差。</p>
+<ul>
+<li>( n = 10 )</li>
+<li>( p = 0.5 )</li>
+<li>( 1 - p = 0.5 )</li>
+</ul>
+<p><strong>计算：</strong></p>
+<p>$$
+<br>
+\sigma = \sqrt{10 \cdot 0.5 \cdot 0.5} = \sqrt{2.5} \approx 1.58
+<br>
+$$</p>
+<h2 id="2-超几何分布">2. 超几何分布</h2>
+<h3 id="定义-1">定义</h3>
+<p>超几何分布描述从有限总体中进行不放回抽样的情况。总体大小为 ( N )，其中 ( K ) 个元素视为成功（例如红球），其余 ( N - K ) 个元素视为失败（例如蓝球）。抽取大小为 ( n ) 的样本，关注样本中成功元素的数量。</p>
+<h3 id="标准差公式-1">标准差公式</h3>
+<p>$$
+<br>
+\sigma = \sqrt{n \cdot \frac{K}{N} \cdot \frac{N - K}{N} \cdot \frac{N - n}{N - 1}}
+<br>
+$$</p>
+<h3 id="说明-1">说明</h3>
+<ul>
+<li>( N ): 总体大小。</li>
+<li>( K ): 成功元素的数量。</li>
+<li>( n ): 样本大小。</li>
+</ul>
+<h3 id="示例-1">示例</h3>
+<p>假设有 ( N = 20 ) 个球，其中 ( K = 5 ) 个是红球，其余为蓝球。不放回抽取 ( n = 4 ) 个球，样本中红球数量的标准差为：</p>
+<p><strong>计算：</strong></p>
+<p>$$
+<br>
+\sigma = \sqrt{4 \cdot \frac{5}{20} \cdot \frac{15}{20} \cdot \frac{16}{19}} \approx 0.87
+<br>
+$$</p>
+<h2 id="3-正态分布">3. 正态分布</h2>
+<h3 id="定义-2">定义</h3>
+<p>正态分布是一种重要的连续概率分布，许多自然现象都近似服从正态分布。标准差用于衡量数据围绕均值的离散程度。</p>
+<h3 id="样本数据的标准差公式">样本数据的标准差公式</h3>
+<p>$$
+\sigma = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \mu)^2}{n}}\
+$$</p>
+<h3 id="说明-2">说明</h3>
+<ul>
+<li><span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<msub><mi>x</mi><mi>i</mi></msub>
+</math>: 第 i 个数据点。</li>
+<li><span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>μ</mi>
+</math>: 数据的均值。</span></li>
+<li><span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>n</mi>
+</math>: 数据点的数量。</span></li>
+</ul>
+<h3 id="示例-2">示例</h3>
+<p>假设有一组测量数据：
+$$
+x_1 = 1, x_2 = 2, x_3 = 3, x_4 = 4, x_5 = 5
+$$</p>
+<p><strong>均值计算：</strong></p>
+<p>$$
+<br>
+\mu = \frac{1 + 2 + 3 + 4 + 5}{5} = 3
+<br>
+$$</p>
+<p><strong>标准差计算：</strong>
+$$
+<br>
+\sigma = \sqrt{\frac{(1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2}{5}} = \sqrt{2} \approx 1.41
+<br>
+$$</p>
+<h2 id="4-泊松分布">4. 泊松分布</h2>
+<h3 id="定义-3">定义</h3>
+<p>泊松分布用于描述固定时间或空间区间内事件发生的次数，其参数为 <span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math></span>，表示平均发生次数。</p>
+<h3 id="标准差公式-2">标准差公式</h3>
+<p>$$
+<br>
+\sigma = \sqrt{\lambda}
+<br>
+$$</p>
+<h3 id="说明-3">说明</h3>
+<ul>
+<li><span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math> : 平均发生次数。</span></li>
+</ul>
+<h3 id="示例-3">示例</h3>
+<p>如果一家商店每小时平均接待的顾客数为 <span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math></span> = 5，则顾客数量的标准差为：</p>
+<p>$$
+<br>
+\sigma = \sqrt{5} \approx 2.24
+<br>
+$$</p>
+<h2 id="5-几何分布">5. 几何分布</h2>
+<h3 id="定义-4">定义</h3>
+<p>几何分布描述首次成功之前的失败次数，其中成功概率为 ( p )。</p>
+<h3 id="标准差公式-3">标准差公式</h3>
+<p>$$
+<br>
+\sigma = \frac{\sqrt{1 - p}}{p}
+<br>
+$$</p>
+<h3 id="说明-4">说明</h3>
+<ul>
+<li>( p ): 成功的概率。</li>
+</ul>
+<h3 id="示例-4">示例</h3>
+<p>如果篮球投篮命中的概率为 ( p = 0.3 )，则首次命中之前尝试次数的标准差为：</p>
+<p>$$
+<br>
+\sigma = \frac{\sqrt{1 - 0.3}}{0.3} \approx 2.19
+<br>
+$$</p>
+<!-- ## 6. 均匀分布
+
+### 定义
+
+均匀分布中，某个范围内各个值出现的可能性相同。假设随机变量 \( X \) 在区间 \([a, b]\) 上服从均匀分布。
+
+### 标准差公式
+
+$$
+\
+\sigma = \frac{b - a}{\sqrt{12}}
+\
+$$
+
+### 说明
+
+- \( a, b \): 区间的下限和上限。
+
+### 示例
+
+如果随机变量在 \( 0 \) 到 \( 10 \) 之间服从均匀分布，则其标准差为：
+
+$$
+\
+\sigma = \frac{10 - 0}{\sqrt{12}} \approx 2.89
+\
+$$ -->
+<h2 id="6-指数分布">6. 指数分布</h2>
+<h3 id="定义-5">定义</h3>
+<p>指数分布描述事件之间的等待时间，其参数为 <span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math></span>，表示事件发生的速率。</p>
+<h3 id="标准差公式-4">标准差公式</h3>
+<p>$$
+<br>
+\sigma = \frac{1}{\lambda}
+<br>
+$$</p>
+<h3 id="说明-5">说明</h3>
+<ul>
+<li><span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math></span>: 事件发生的速率。</li>
+</ul>
+<h3 id="示例-5">示例</h3>
+<p>如果某设备平均每小时发生故障的次数为 <span><math xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>λ</mi>
+</math></span> = 2，则两次故障之间等待时间的标准差为：</p>
+<p>$$
+<br>
+\sigma = \frac{1}{2} = 0.5 \text{ hours}
+<br>
+$$</p>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2024/09/30/%E7%90%86%E8%A7%A3-mips-%E6%B1%87%E7%BC%96%E4%B8%AD%E7%9A%84%E5%AF%84%E5%AD%98%E5%99%A8%E4%B8%8E%E5%B8%B8%E8%A7%81%E6%93%8D%E4%BD%9C/">理解 MIPS 汇编中的寄存器与常见操作</a></span>
+  <span class="nav-next"><a href="/zh/posts/2024/10/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%8D%E8%B4%B9-apple-%E5%BC%80%E5%8F%91%E8%80%85%E8%B4%A6%E5%8F%B7%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95/">如何使用免费 Apple 开发者账号进行本地测试</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

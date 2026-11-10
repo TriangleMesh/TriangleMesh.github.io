@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>如何使用免费 Apple 开发者账号进行本地测试 - Qingyun Qian</title>
+    <meta property="og:title" content="如何使用免费 Apple 开发者账号进行本地测试 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="在 iOS 开发中，Apple 为个人提供免费的开发者账号。虽然免费账号相较于付费版本存在一些限制，但仍可用于应用的本地测试和调试。本文将介绍如何使用免费 Apple 开发者账号进行本地测试，并给出具体操作步骤。
+[&amp;hellip;] 使用免费 Apple 开发者账号时，需要了解以下限制：
+[&amp;hellip;] 整个测试流程可以分为以下几个主要步骤：
+[&amp;hellip;] 访问 Apple &amp;hellip;">
+      <meta property="og:description" content="在 iOS 开发中，Apple 为个人提供免费的开发者账号。虽然免费账号相较于付费版本存在一些限制，但仍可用于应用的本地测试和调试。本文将介绍如何使用免费 Apple 开发者账号进行本地测试，并给出具体操作步骤。
+[&amp;hellip;] 使用免费 Apple 开发者账号时，需要了解以下限制：
+[&amp;hellip;] 整个测试流程可以分为以下几个主要步骤：
+[&amp;hellip;] 访问 Apple &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=62cf7ccd42e69af6394961089cfaf3193960d7f8dcff419593bd9ebb777a8dea">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2024/10/27/how-to-use-a-free-apple-developer-account-for-local-testing/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2024/10/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%8D%E8%B4%B9-apple-%E5%BC%80%E5%8F%91%E8%80%85%E8%B4%A6%E5%8F%B7%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">文章</a></li>
+  
+  <li><a href="/zh/leetcode/">算法笔记</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2024/10/27/how-to-use-a-free-apple-developer-account-for-local-testing/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>如何使用免费 Apple 开发者账号进行本地测试</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2024-10-27
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<p>在 iOS 开发中，Apple 为个人提供免费的开发者账号。虽然免费账号相较于付费版本存在一些限制，但仍可用于应用的本地测试和调试。本文将介绍如何使用免费 Apple 开发者账号进行本地测试，并给出具体操作步骤。</p>
+<h2 id="免费开发者账号的限制">免费开发者账号的限制</h2>
+<p>使用免费 Apple 开发者账号时，需要了解以下限制：</p>
+<ol>
+<li><strong>不支持 TestFlight</strong>：免费账号无法通过 TestFlight 分发和测试应用。</li>
+<li><strong>设备数量限制</strong>：最多可在 3 台设备上部署应用。</li>
+<li><strong>证书有效期</strong>：每次部署所使用的证书有效期只有 7 天，过期后需要重新部署应用。</li>
+<li><strong>无法发布到 App Store</strong>：免费账号不能向 App Store 上传应用，也无法使用推送通知等高级功能。</li>
+</ol>
+<h2 id="基本测试步骤">基本测试步骤</h2>
+<p>整个测试流程可以分为以下几个主要步骤：</p>
+<ol>
+<li><strong>注册 Apple ID</strong></li>
+<li><strong>获取证书和描述文件</strong></li>
+<li><strong>将证书添加到钥匙串并配置 Xcode</strong></li>
+<li><strong>将应用部署到设备或生成 IPA</strong></li>
+</ol>
+<h2 id="1-注册-apple-id">1. 注册 Apple ID</h2>
+<p>访问 <a href="https://developer.apple.com/">Apple Developer 网站</a>，使用邮箱注册新的 Apple ID，或登录已有账号。注册后，确认已接受最新的开发者协议。</p>
+<h2 id="2-获取证书和描述文件">2. 获取证书和描述文件</h2>
+<p>由于免费账号使用 Apple 官方配置功能的权限有限，可以借助 <strong>App Uploader</strong> 工具创建所需的证书和描述文件：</p>
+<ul>
+<li><strong>下载 App Uploader</strong>：<a href="https://www.applicationloader.net/">App Uploader 网站</a></li>
+<li><strong>使用 App Uploader</strong>：
+<ul>
+<li><strong>登录</strong>：在 App Uploader 中使用免费的 Apple ID 登录。</li>
+<li><strong>生成证书</strong>：在首页点击 <code>certificate</code>，创建并下载 <code>.p12</code> 文件，同时保存证书密码。</li>
+<li><strong>创建 Bundle ID</strong>：进入 <code>Identifiers</code>，创建 Bundle ID，通常采用 <code>com.yourcompanyname.appname</code> 的格式。</li>
+<li><strong>添加测试设备</strong>：在 <code>Test Devices</code> 中创建本地测试设备，输入名称和 UDID。连接设备后，可以在 Xcode 中找到 UDID。</li>
+<li><strong>创建描述文件</strong>：进入 <code>Profiles</code>，为其命名，然后下载生成的 <code>.mobileprovision</code> 文件。</li>
+</ul>
+</li>
+</ul>
+<h2 id="3-将证书添加到钥匙串并配置-xcode">3. 将证书添加到钥匙串并配置 Xcode</h2>
+<h3 id="1-将证书添加到-钥匙串访问">1. 将证书添加到“钥匙串访问”</h3>
+<ol>
+<li>使用 Spotlight 搜索并打开 <strong>钥匙串访问</strong>。</li>
+<li>选择 <code>login</code> 钥匙串。</li>
+<li>将下载的 <code>.p12</code> 文件拖入 <code>login</code>，输入在 App Uploader 中设置的证书密码。</li>
+</ol>
+<h3 id="2-配置-xcode-签名">2. 配置 Xcode 签名</h3>
+<ol>
+<li><strong>登录 Apple ID</strong>：在 Xcode 中登录与 App Uploader 中相同的 Apple ID。</li>
+<li><strong>设置 Signing &amp; Capabilities</strong>：
+<ul>
+<li>进入项目设置中的 <code>Signing &amp; Capabilities</code>。</li>
+<li>在“Team”中选择自己的 Apple ID，并输入在 App Uploader 中创建的 Bundle ID。</li>
+<li>Xcode 应当会自动匹配证书和描述文件。如果没有匹配，可以取消勾选“Automatically manage signing”，手动导入证书和描述文件。</li>
+</ul>
+</li>
+</ol>
+<h2 id="4-将应用部署到设备或生成-ipa">4. 将应用部署到设备或生成 IPA</h2>
+<p>将应用部署到设备主要有两种方式：</p>
+<ul>
+<li><strong>直接通过 Xcode 部署</strong>：这是最常见的调试方式，Xcode 会将应用直接安装到连接的 iPhone 或 iPad 上。</li>
+<li><strong>生成 IPA 文件，供手动安装或分享</strong>：可以生成 IPA 文件，手动安装或在免费账号允许的范围内分享给他人。</li>
+</ul>
+<h3 id="直接通过-xcode-部署">直接通过 Xcode 部署</h3>
+<ol>
+<li><strong>连接设备</strong>：将 iPhone 连接到 Mac，解锁手机；如果出现提示，在 iPhone 上选择“信任此电脑”。</li>
+<li><strong>选择目标设备</strong>：在 Xcode 左上角的设备选择器中，选择已连接的 iPhone。</li>
+<li><strong>运行应用</strong>：点击 <code>Run</code>，Xcode 会编译应用并将其部署到 iPhone。</li>
+</ol>
+<h3 id="生成-ipa-文件-供手动安装或分享">生成 IPA 文件，供手动安装或分享</h3>
+<h4 id="1-归档应用">1. 归档应用</h4>
+<ol>
+<li><strong>创建归档</strong>：选择 <code>Product &gt; Archive</code>，等待 Xcode 完成归档。</li>
+<li><strong>打开 Organizer</strong>：归档完成后，Xcode 会自动打开 Organizer 窗口，显示归档记录。</li>
+</ol>
+<h4 id="2-将-app-文件转换为-ipa">2. 将 .app 文件转换为 IPA</h4>
+<ol>
+<li><strong>找到 .app 文件</strong>：导出后，在 Organizer 中右键点击归档并选择 <code>Show in Finder</code>。进入归档中的 <code>Products &gt; Applications</code>，找到 <code>.app</code> 文件。</li>
+<li><strong>创建 Payload 文件夹</strong>：复制 <code>.app</code> 文件，将其放入新建的 <code>Payload</code> 文件夹中。</li>
+<li><strong>压缩为 IPA</strong>：右键点击 <code>Payload</code> 文件夹，选择“压缩”，然后将生成的 <code>Payload.zip</code> 重命名为 <code>Payload.ipa</code>。现在就可以将它安装到 iOS 设备上。</li>
+</ol>
+<h4 id="3-安装-ipa-文件">3. 安装 IPA 文件</h4>
+<p>获得 IPA 文件后，可以手动安装，也可以在免费 Apple 开发者账号允许的范围内分享给他人。</p>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2024/10/21/%E5%B8%B8%E8%A7%81%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E7%9A%84%E6%A0%87%E5%87%86%E5%B7%AE%E8%AE%A1%E7%AE%97/">常见概率分布的标准差计算</a></span>
+  <span class="nav-next"><a href="/zh/posts/2024/10/28/shell-%E5%9F%BA%E7%A1%80%E7%AE%A1%E9%81%93%E4%B8%8E%E5%86%85%E5%BB%BA%E5%91%BD%E4%BB%A4/">Shell 基础：管道与内建命令</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+
