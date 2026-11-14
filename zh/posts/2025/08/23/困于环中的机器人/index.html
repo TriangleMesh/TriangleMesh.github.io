@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>困于环中的机器人 - Qingyun Qian</title>
+    <meta property="og:title" content="困于环中的机器人 - Qingyun Qian">
+    
+    <meta name="twitter:card" content="summary">
+
+    
+    
+      
+    
+
+    
+      
+      <meta property="description" content="LeetCode 题目： Robot Bounded In Circle
+[&amp;hellip;] 一个会被无限重复执行的指令字符串。
+[&amp;hellip;] 对于每条指令：
+[&amp;hellip;] 判断机器人是否有界时，只需检查执行一轮指令之后的状态：
+True（有界）：
+[&amp;hellip;] 或者：
+[&amp;hellip;] False（无界）：
+[&amp;hellip;] 为了判断 True/False，需要 &amp;hellip;">
+      <meta property="og:description" content="LeetCode 题目： Robot Bounded In Circle
+[&amp;hellip;] 一个会被无限重复执行的指令字符串。
+[&amp;hellip;] 对于每条指令：
+[&amp;hellip;] 判断机器人是否有界时，只需检查执行一轮指令之后的状态：
+True（有界）：
+[&amp;hellip;] 或者：
+[&amp;hellip;] False（无界）：
+[&amp;hellip;] 为了判断 True/False，需要 &amp;hellip;">
+      
+    
+
+    
+    
+    
+
+    
+
+    
+    
+
+
+
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <style>
+      a {
+          text-decoration: none;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/custom.css?v=3b63eb2eeb50635ce20ba582146a9989f1c283acb7be60a6541c49a96386de7a">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<link rel="alternate" hreflang="en-US" href="https://TriangleMesh.github.io/posts/2025/08/23/robot-bounded-in-circle/">
+
+<link rel="alternate" hreflang="zh-CN" href="https://TriangleMesh.github.io/zh/posts/2025/08/23/%E5%9B%B0%E4%BA%8E%E7%8E%AF%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/">
+
+
+  </head>
+  <body class="posts">
+    <header class="masthead">
+      <h1><a href="/zh/">Qingyun Qian</a></h1>
+
+<p class="tagline">UBC 计算机科学本科生<br>UBC NLP 研究组研究助理</p>
+
+      <nav class="menu">
+  <input id="menu-check" type="checkbox" hidden/>
+  <label id="menu-label" for="menu-check" class="unselectable" hidden>
+    <span class="icon close-icon">✕</span>
+    <span class="icon open-icon">☰</span>
+    <span class="text">菜单</span>
+  </label>
+  <ul>
+  
+  
+  <li><a href="/zh/posts/">博客</a></li>
+  
+  
+
+  </ul>
+</nav>
+
+      
+      <a class="mobile-blog-link" href="/zh/posts/">博客</a>
+      
+      <nav class="language-switcher" aria-label="语言">
+  <span lang="zh-CN" aria-label="中文" title="中文" aria-current="true">CN</span>
+  <span class="language-separator" aria-hidden="true">/</span>
+  <a href="/posts/2025/08/23/robot-bounded-in-circle/" lang="en-US" hreflang="en-US" aria-label="English" title="English" rel="alternate">EN</a>
+</nav>
+
+    </header>
+
+    <article class="main">
+      <header class="title">
+      
+<h1>困于环中的机器人</h1>
+
+
+
+<h3>
+
+
+
+
+
+
+2025-08-23
+</h3>
+
+<hr>
+
+
+
+      </header>
+
+
+
+
+
+<h2 id="题目描述">题目描述</h2>
+<p><strong>LeetCode 题目：</strong> <a href="https://leetcode.com/problems/robot-bounded-in-circle/description/">Robot Bounded In Circle</a></p>
+<h2 id="输入与输出">输入与输出</h2>
+<h3 id="输入-instructions-str">输入：<code>instructions: str</code></h3>
+<p>一个会被无限重复执行的指令字符串。</p>
+<ul>
+<li><code>1 &lt;= instructions.length &lt;= 100</code></li>
+<li><code>instructions[i]</code> 为 <code>'G'</code>、<code>'L'</code> 或 <code>'R'</code>。</li>
+</ul>
+<p>对于每条指令：</p>
+<ul>
+<li><code>'G'</code>：将当前位置加上当前方向向量，使机器人前进一步。</li>
+<li><code>'L'</code> 和 <code>'R'</code>：将方向向量旋转 90 度。</li>
+</ul>
+<h3 id="输出-true-false">输出：<code>True/False</code></h3>
+<ul>
+<li><strong>True：</strong> 机器人被限制在一个圆内，最终会回到原点。</li>
+<li><strong>False：</strong> 机器人会离原点无限远。</li>
+</ul>
+<p>判断机器人是否有界时，只需检查执行一轮指令之后的状态：</p>
+<p><strong>True（有界）：</strong></p>
+<ul>
+<li><code>final_pos == (0, 0)</code></li>
+</ul>
+<p>或者：</p>
+<ul>
+<li><code>final_dir != initial_dir</code>
+<ul>
+<li>机器人只能朝向四个方向，因此只要一轮之后方向发生变化，就会在四轮之内形成闭合路径。</li>
+</ul>
+</li>
+</ul>
+<p><strong>False（无界）：</strong></p>
+<ul>
+<li><code>final_pos != (0, 0)</code> 且 <code>final_dir == initial_dir</code></li>
+</ul>
+<h2 id="分析">分析</h2>
+<p>为了判断 True/False，需要在二维空间中追踪：</p>
+<ol>
+<li>机器人的位置。</li>
+<li>机器人的方向。</li>
+</ol>
+<p><strong>方向的表示：</strong></p>
+<p>有两种选择：</p>
+<ol>
+<li>更新角度 θ，再使用 (cosθ,sinθ)。</li>
+<li>直接从四个单位向量中选择：(0,1)、(1,0)、(0,-1)、(-1,0)。</li>
+</ol>
+<p>这里选择第二种方式求解。</p>
+<h2 id="解法">解法</h2>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">class</span> <span style="color:#b06;font-weight:bold">Solution</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">isRobotBounded</span>(self, instructions: <span style="color:#007020">str</span>) <span style="color:#333">-&gt;</span> <span style="color:#007020">bool</span>:
+</span></span><span style="display:flex;"><span>        direction <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">1</span>]
+</span></span><span style="display:flex;"><span>        pos <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">0</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">for</span> c <span style="color:#000;font-weight:bold">in</span> instructions:
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">if</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;L&#39;</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#888"># [0, 1] -&gt; [-1, 0] -&gt; [0, -1] -&gt; [1, 0] -&gt; [0, 1]</span>
+</span></span><span style="display:flex;"><span>                x, y <span style="color:#333">=</span> direction
+</span></span><span style="display:flex;"><span>                direction <span style="color:#333">=</span> [<span style="color:#333">-</span>y, x]
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">if</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;R&#39;</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#888"># [0, 1] -&gt; [1, 0] -&gt; [0, -1] -&gt; [-1, 0]</span>
+</span></span><span style="display:flex;"><span>                x, y <span style="color:#333">=</span> direction
+</span></span><span style="display:flex;"><span>                direction <span style="color:#333">=</span> [y, <span style="color:#333">-</span>x]
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">if</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;G&#39;</span>:
+</span></span><span style="display:flex;"><span>                pos[<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">+=</span> direction[<span style="color:#00d;font-weight:bold">0</span>]
+</span></span><span style="display:flex;"><span>                pos[<span style="color:#00d;font-weight:bold">1</span>] <span style="color:#333">+=</span> direction[<span style="color:#00d;font-weight:bold">1</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> direction <span style="color:#333">!=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">1</span>] <span style="color:#000;font-weight:bold">or</span> pos <span style="color:#333">==</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">0</span>]
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="复杂度">复杂度</h2>
+<ul>
+<li><strong>时间：</strong> O(n)，每条指令遍历一次。</li>
+<li><strong>空间：</strong> O(1)，仅使用固定数量的变量保存位置和方向。</li>
+</ul>
+<h2 id="推广">推广</h2>
+<p>这种方法可以推广到具有离散旋转和可变步长的更高维空间。</p>
+<p><strong>核心原理（任意维度）：</strong></p>
+<ul>
+<li><strong>有界条件：</strong> <code>final_position == origin</code> 或 <code>final_direction != initial_direction</code>。</li>
+<li><strong>旋转约束：</strong>
+<ul>
+<li><strong>二维：</strong> 简单角度，例如 90°、60°、45°，即 2π 的有理数倍。</li>
+<li><strong>三维：</strong> 更复杂，涉及绕不同轴旋转和欧拉角。</li>
+<li><strong>n 维：</strong> 更复杂，可能同时在多个平面旋转。</li>
+<li><strong>关键要求：</strong> 旋转必须构成有限群，也就是离散而非连续的旋转。</li>
+</ul>
+</li>
+</ul>
+<p><strong>更高维度：</strong></p>
+<ul>
+<li><strong>方向表示：</strong>
+<ul>
+<li>二维：单位向量 <code>[dx, dy]</code>。</li>
+<li>三维：单位向量 <code>[dx, dy, dz]</code>。</li>
+<li>n 维：<code>[d1, d2, ..., dn]</code>，满足 <code>d1² + d2² + ... + dn² = 1</code>。</li>
+</ul>
+</li>
+<li><strong>旋转：</strong> n×n 正交矩阵。
+<ul>
+<li>在二维解法中，虽然使用了简单的坐标变换规律来求新的 (x,y)，但本质上这是绕原点旋转的问题，可以用线性代数解释：
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span># General rotation matrix for angle θ (counterclockwise):
+</span></span><span style="display:flex;"><span>⎡cos(θ)  -sin(θ)⎤ ⎡x⎤   ⎡x·cos(θ) - y·sin(θ)⎤
+</span></span><span style="display:flex;"><span>⎣sin(θ)   cos(θ)⎦ ⎣y⎦ = ⎣x·sin(θ) + y·cos(θ)⎦
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span># For θ = 90° (Left turn): cos(90°)=0, sin(90°)=1
+</span></span><span style="display:flex;"><span>⎡0  -1⎤ ⎡x⎤   ⎡-y⎤
+</span></span><span style="display:flex;"><span>⎣1   0⎦ ⎣y⎦ = ⎣ x⎦
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span># For θ = -90° (Right turn): cos(-90°)=0, sin(-90°)=-1  
+</span></span><span style="display:flex;"><span>⎡ 0   1⎤ ⎡x⎤   ⎡ y⎤
+</span></span><span style="display:flex;"><span>⎣-1   0⎦ ⎣y⎦ = ⎣-x⎦
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+</ul>
+</li>
+<li><strong>相同逻辑：</strong> 如果一轮之后方向发生变化，机器人会在有限步内形成闭合路径。</li>
+</ul>
+<p><strong>可变步长：</strong></p>
+<ul>
+<li>将 <code>pos += direction * 1</code> 替换为 <code>pos += direction * step_length</code>。</li>
+</ul>
+<p><strong>三维扩展：可变步长与绕 X/Y/Z 轴旋转：</strong></p>
+<div class="highlight"><div style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">49
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">50
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">51
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">52
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">53
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">54
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">55
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">56
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">57
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">58
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">59
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">60
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">61
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">62
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">63
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">64
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">65
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">66
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">67
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">68
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">69
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">70
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">71
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">72
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">73
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">74
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">75
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">76
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">77
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">78
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">79
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">80
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">81
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">82
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">83
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#080;font-weight:bold">import</span> <span style="color:#0e84b5;font-weight:bold">math</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">isRobotBounded3D</span>(instructions: <span style="color:#007020">str</span>) <span style="color:#333">-&gt;</span> <span style="color:#007020">bool</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#888"># Start facing +Y direction</span>
+</span></span><span style="display:flex;"><span>    direction <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">1</span>, <span style="color:#00d;font-weight:bold">0</span>]
+</span></span><span style="display:flex;"><span>    pos <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">0</span>]
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">rotate_around_z</span>(vec, angle_deg):
+</span></span><span style="display:flex;"><span>        <span style="background-color:#fff0f0">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        Rotate vector around z-axis using 3D rotation matrix:
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎡cos(θ)  -sin(θ)   0⎤ ⎡x⎤   ⎡x*cos(θ) - y*sin(θ)⎤
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎢sin(θ)   cos(θ)   0⎥ ⎢y⎥ = ⎢x*sin(θ) + y*cos(θ)⎥
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎣  0        0      1⎦ ⎣z⎦   ⎣        z           ⎦
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        Z-axis rotation only affects x,y coordinates, z remains unchanged
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        angle <span style="color:#333">=</span> math<span style="color:#333">.</span>radians(angle_deg)  <span style="color:#888"># Convert degrees to radians</span>
+</span></span><span style="display:flex;"><span>        cos_a, sin_a <span style="color:#333">=</span> math<span style="color:#333">.</span>cos(angle), math<span style="color:#333">.</span>sin(angle)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> [
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">*</span> cos_a <span style="color:#333">-</span> vec[<span style="color:#00d;font-weight:bold">1</span>] <span style="color:#333">*</span> sin_a,  <span style="color:#888"># new_x = x*cos(θ) - y*sin(θ)</span>
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">*</span> sin_a <span style="color:#333">+</span> vec[<span style="color:#00d;font-weight:bold">1</span>] <span style="color:#333">*</span> cos_a,  <span style="color:#888"># new_y = x*sin(θ) + y*cos(θ)</span>
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">2</span>]                            <span style="color:#888"># new_z = z (unchanged)</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">rotate_around_x</span>(vec, angle_deg):
+</span></span><span style="display:flex;"><span>        <span style="background-color:#fff0f0">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        Rotate vector around x-axis using 3D rotation matrix:
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎡1    0       0   ⎤ ⎡x⎤   ⎡        x          ⎤
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎢0  cos(θ) -sin(θ)⎥ ⎢y⎥ = ⎢y*cos(θ) - z*sin(θ)⎥
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎣0  sin(θ)  cos(θ)⎦ ⎣z⎦   ⎣y*sin(θ) + z*cos(θ)⎦
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        X-axis rotation only affects y,z coordinates, x remains unchanged
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        angle <span style="color:#333">=</span> math<span style="color:#333">.</span>radians(angle_deg)  <span style="color:#888"># Convert degrees to radians</span>
+</span></span><span style="display:flex;"><span>        cos_a, sin_a <span style="color:#333">=</span> math<span style="color:#333">.</span>cos(angle), math<span style="color:#333">.</span>sin(angle)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> [
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">0</span>],                            <span style="color:#888"># new_x = x (unchanged)</span>
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">1</span>] <span style="color:#333">*</span> cos_a <span style="color:#333">-</span> vec[<span style="color:#00d;font-weight:bold">2</span>] <span style="color:#333">*</span> sin_a,   <span style="color:#888"># new_y = y*cos(θ) - z*sin(θ)</span>
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">1</span>] <span style="color:#333">*</span> sin_a <span style="color:#333">+</span> vec[<span style="color:#00d;font-weight:bold">2</span>] <span style="color:#333">*</span> cos_a    <span style="color:#888"># new_z = y*sin(θ) + z*cos(θ)</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">def</span> <span style="color:#06b;font-weight:bold">rotate_around_y</span>(vec, angle_deg):
+</span></span><span style="display:flex;"><span>        <span style="background-color:#fff0f0">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        Rotate vector around y-axis using 3D rotation matrix:
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎡ cos(θ)  0  sin(θ)⎤ ⎡x⎤   ⎡x*cos(θ) + z*sin(θ) ⎤
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎢   0     1    0   ⎥ ⎢y⎥ = ⎢        y           ⎥
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        ⎣-sin(θ)  0  cos(θ)⎦ ⎣z⎦   ⎣-x*sin(θ) + z*cos(θ)⎦
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        Y-axis rotation only affects x,z coordinates, y remains unchanged
+</span></span></span><span style="display:flex;"><span><span style="background-color:#fff0f0">        &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        angle <span style="color:#333">=</span> math<span style="color:#333">.</span>radians(angle_deg)  <span style="color:#888"># Convert degrees to radians</span>
+</span></span><span style="display:flex;"><span>        cos_a, sin_a <span style="color:#333">=</span> math<span style="color:#333">.</span>cos(angle), math<span style="color:#333">.</span>sin(angle)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">return</span> [
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">*</span> cos_a <span style="color:#333">+</span> vec[<span style="color:#00d;font-weight:bold">2</span>] <span style="color:#333">*</span> sin_a,   <span style="color:#888"># new_x = x*cos(θ) + z*sin(θ)</span>
+</span></span><span style="display:flex;"><span>            vec[<span style="color:#00d;font-weight:bold">1</span>],                            <span style="color:#888"># new_y = y (unchanged)</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#333">-</span>vec[<span style="color:#00d;font-weight:bold">0</span>] <span style="color:#333">*</span> sin_a <span style="color:#333">+</span> vec[<span style="color:#00d;font-weight:bold">2</span>] <span style="color:#333">*</span> cos_a   <span style="color:#888"># new_z = -x*sin(θ) + z*cos(θ)</span>
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">for</span> c <span style="color:#000;font-weight:bold">in</span> instructions:
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">if</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;L&#39;</span>:  <span style="color:#888"># Yaw left 90° (around z-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_z(direction, <span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;R&#39;</span>:  <span style="color:#888"># Yaw right 90° (around z-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_z(direction, <span style="color:#333">-</span><span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;U&#39;</span>:  <span style="color:#888"># Pitch up 90° (around x-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_x(direction, <span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;D&#39;</span>:  <span style="color:#888"># Pitch down 90° (around x-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_x(direction, <span style="color:#333">-</span><span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;T&#39;</span>:  <span style="color:#888"># Roll left 90° (around y-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_y(direction, <span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c <span style="color:#333">==</span> <span style="background-color:#fff0f0">&#39;S&#39;</span>:  <span style="color:#888"># Roll right 90° (around y-axis)</span>
+</span></span><span style="display:flex;"><span>            direction <span style="color:#333">=</span> rotate_around_y(direction, <span style="color:#333">-</span><span style="color:#00d;font-weight:bold">90</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#080;font-weight:bold">elif</span> c<span style="color:#333">.</span>isdigit():  <span style="color:#888"># Numbers represent step length</span>
+</span></span><span style="display:flex;"><span>            step_length <span style="color:#333">=</span> <span style="color:#007020">int</span>(c)
+</span></span><span style="display:flex;"><span>            <span style="color:#080;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#00d;font-weight:bold">3</span>):
+</span></span><span style="display:flex;"><span>                pos[i] <span style="color:#333">+=</span> direction[i] <span style="color:#333">*</span> step_length
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    initial_direction <span style="color:#333">=</span> [<span style="color:#00d;font-weight:bold">0</span>, <span style="color:#00d;font-weight:bold">1</span>, <span style="color:#00d;font-weight:bold">0</span>]
+</span></span><span style="display:flex;"><span>    direction_changed <span style="color:#333">=</span> <span style="color:#007020">any</span>(<span style="color:#007020">abs</span>(direction[i] <span style="color:#333">-</span> initial_direction[i]) <span style="color:#333">&gt;</span> <span style="color:#60e;font-weight:bold">0.001</span> <span style="color:#080;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#00d;font-weight:bold">3</span>))
+</span></span><span style="display:flex;"><span>    at_origin <span style="color:#333">=</span> <span style="color:#007020">all</span>(<span style="color:#007020">abs</span>(pos[i]) <span style="color:#333">&lt;</span> <span style="color:#60e;font-weight:bold">0.001</span> <span style="color:#080;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#00d;font-weight:bold">3</span>))
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#080;font-weight:bold">return</span> direction_changed <span style="color:#000;font-weight:bold">or</span> at_origin
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#888"># Example: &#34;L2UT3DS1&#34; means Yaw left, move 2, pitch Up, roll left, move 3, pitch Down, roll right, move 1</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>关键结论：</strong> 在具有离散旋转的任意维度中，无论步长如何变化，基本的有界条件都相同。</p>
+
+
+
+  <footer>
+  
+<nav class="post-nav">
+  <span class="nav-prev">&larr; <a href="/zh/posts/2025/01/12/%E8%87%AA%E6%88%91%E4%B8%8E%E5%BD%92%E5%B1%9E%E5%93%B2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%88%86%E7%A6%BB%E6%82%AC%E7%BD%AE%E4%B8%8E%E5%92%8C%E8%A7%A3/">自我与归属：哲学中的分离、悬置与和解</a></span>
+  <span class="nav-next"><a href="/zh/posts/2025/08/26/%E6%9C%89%E5%A4%9A%E5%B0%91%E5%B0%8F%E4%BA%8E%E5%BD%93%E5%89%8D%E6%95%B0%E5%AD%97%E7%9A%84%E6%95%B0%E5%AD%97/">有多少小于当前数字的数字</a> &rarr;</span>
+</nav>
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/math-code.js" defer></script>
+<script src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML" defer></script>
+
+<script src="//cdn.jsdelivr.net/npm/@xiee/utils/js/center-img.js" defer></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+  
+
+
+
+
+
+<script src="//cdn.jsdelivr.net/combine/gh/highlightjs/cdn-release@%3cnil%3e/build/highlight.min.js,npm/@xiee/utils/js/load-highlight.js" defer></script>
+
+
+
+  
+  <hr>
+  <div class="copyright">© <a href='https://TriangleMesh.github.io/'>Qingyun Qian</a> | <a href='https://github.com/TriangleMesh'>GitHub</a> | <a href='https://x.com/qingyunqian?s=11'>X/Twitter</a> | <a href='mailto:trianglemeshq@gmail.com'>Email</a> | <a href='https://scholar.google.com/citations?user=g8avwkcAAAAJ&amp;hl=en'>Google Scholar</a> | <a href='https://www.linkedin.com/in/qingyun-q-669985208/'>LinkedIn</a> | since 2024</div>
+  
+  </footer>
+  </article>
+  
+  
+
+
+  </body>
+</html>
+

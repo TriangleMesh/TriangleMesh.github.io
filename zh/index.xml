@@ -17,16 +17,16 @@
     </item>
     <item>
       <title>有多少小于当前数字的数字</title>
-      <link>https://TriangleMesh.github.io/zh/leetcode/how-many-numbers-are-smaller-than-the-current-number/</link>
+      <link>https://TriangleMesh.github.io/zh/posts/2025/08/26/%E6%9C%89%E5%A4%9A%E5%B0%91%E5%B0%8F%E4%BA%8E%E5%BD%93%E5%89%8D%E6%95%B0%E5%AD%97%E7%9A%84%E6%95%B0%E5%AD%97/</link>
       <pubDate>Tue, 26 Aug 2025 18:13:35 -0700</pubDate>
-      <guid>https://TriangleMesh.github.io/zh/leetcode/how-many-numbers-are-smaller-than-the-current-number/</guid>
+      <guid>https://TriangleMesh.github.io/zh/posts/2025/08/26/%E6%9C%89%E5%A4%9A%E5%B0%91%E5%B0%8F%E4%BA%8E%E5%BD%93%E5%89%8D%E6%95%B0%E5%AD%97%E7%9A%84%E6%95%B0%E5%AD%97/</guid>
       <description>题目描述 LeetCode 题目： How Many Numbers Are Smaller Than the Current Number 输入与输出 输入 nums：List[int]，整数数组。 约束： 2 &amp;lt;= nums.length &amp;lt;= 500 0 &amp;lt;= nums[i] &amp;lt;= 100 输出 List[int]：对</description>
     </item>
     <item>
       <title>困于环中的机器人</title>
-      <link>https://TriangleMesh.github.io/zh/leetcode/robot-bounded-in-circle/</link>
+      <link>https://TriangleMesh.github.io/zh/posts/2025/08/23/%E5%9B%B0%E4%BA%8E%E7%8E%AF%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/</link>
       <pubDate>Sat, 23 Aug 2025 21:04:27 -0700</pubDate>
-      <guid>https://TriangleMesh.github.io/zh/leetcode/robot-bounded-in-circle/</guid>
+      <guid>https://TriangleMesh.github.io/zh/posts/2025/08/23/%E5%9B%B0%E4%BA%8E%E7%8E%AF%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/</guid>
       <description>题目描述 LeetCode 题目： Robot Bounded In Circle 输入与输出 输入：instructions: str 一个会被无限重复执行的指令字符串。 1 &amp;lt;= instructions.length &amp;lt;= 100 instructions[i] 为 &#39;G&#39;、&#39;L&#39; 或 &#39;R&#39;。</description>
     </item>
     <item>

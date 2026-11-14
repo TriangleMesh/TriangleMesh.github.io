@@ -2,6 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://TriangleMesh.github.io/zh/posts/</loc>
+    <lastmod>2026-11-10T00:00:00-08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-US"
+                href="https://TriangleMesh.github.io/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://TriangleMesh.github.io/zh/posts/"
+                />
+  </url><url>
     <loc>https://TriangleMesh.github.io/zh/posts/2026/11/10/%E4%BB%8E%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E5%88%B0%E8%A1%8C%E5%8A%A8%E8%AE%BE%E8%AE%A1%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8-ai-%E9%87%8D%E6%96%B0%E6%80%9D%E8%80%83-gtd/</loc>
     <lastmod>2026-11-10T00:00:00-08:00</lastmod>
     <xhtml:link
@@ -28,56 +41,30 @@
                 href="https://TriangleMesh.github.io/zh/"
                 />
   </url><url>
-    <loc>https://TriangleMesh.github.io/zh/posts/</loc>
-    <lastmod>2026-11-10T00:00:00-08:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-US"
-                href="https://TriangleMesh.github.io/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://TriangleMesh.github.io/zh/posts/"
-                />
-  </url><url>
-    <loc>https://TriangleMesh.github.io/zh/leetcode/</loc>
+    <loc>https://TriangleMesh.github.io/zh/posts/2025/08/26/%E6%9C%89%E5%A4%9A%E5%B0%91%E5%B0%8F%E4%BA%8E%E5%BD%93%E5%89%8D%E6%95%B0%E5%AD%97%E7%9A%84%E6%95%B0%E5%AD%97/</loc>
     <lastmod>2025-08-26T18:13:35-07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
-                href="https://TriangleMesh.github.io/leetcode/"
+                href="https://TriangleMesh.github.io/posts/2025/08/26/how-many-numbers-are-smaller-than-the-current-number/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh-CN"
-                href="https://TriangleMesh.github.io/zh/leetcode/"
+                href="https://TriangleMesh.github.io/zh/posts/2025/08/26/%E6%9C%89%E5%A4%9A%E5%B0%91%E5%B0%8F%E4%BA%8E%E5%BD%93%E5%89%8D%E6%95%B0%E5%AD%97%E7%9A%84%E6%95%B0%E5%AD%97/"
                 />
   </url><url>
-    <loc>https://TriangleMesh.github.io/zh/leetcode/how-many-numbers-are-smaller-than-the-current-number/</loc>
-    <lastmod>2025-08-26T18:13:35-07:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-US"
-                href="https://TriangleMesh.github.io/leetcode/how-many-numbers-are-smaller-than-the-current-number/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://TriangleMesh.github.io/zh/leetcode/how-many-numbers-are-smaller-than-the-current-number/"
-                />
-  </url><url>
-    <loc>https://TriangleMesh.github.io/zh/leetcode/robot-bounded-in-circle/</loc>
+    <loc>https://TriangleMesh.github.io/zh/posts/2025/08/23/%E5%9B%B0%E4%BA%8E%E7%8E%AF%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/</loc>
     <lastmod>2025-08-23T21:04:27-07:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
-                href="https://TriangleMesh.github.io/leetcode/robot-bounded-in-circle/"
+                href="https://TriangleMesh.github.io/posts/2025/08/23/robot-bounded-in-circle/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="zh-CN"
-                href="https://TriangleMesh.github.io/zh/leetcode/robot-bounded-in-circle/"
+                href="https://TriangleMesh.github.io/zh/posts/2025/08/23/%E5%9B%B0%E4%BA%8E%E7%8E%AF%E4%B8%AD%E7%9A%84%E6%9C%BA%E5%99%A8%E4%BA%BA/"
                 />
   </url><url>
     <loc>https://TriangleMesh.github.io/zh/posts/2025/01/12/%E8%87%AA%E6%88%91%E4%B8%8E%E5%BD%92%E5%B1%9E%E5%93%B2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%88%86%E7%A6%BB%E6%82%AC%E7%BD%AE%E4%B8%8E%E5%92%8C%E8%A7%A3/</loc>
